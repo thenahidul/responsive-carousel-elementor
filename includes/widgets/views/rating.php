@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var array  $settings
  * @var array  $item
  * @var string $field_prefix
  */

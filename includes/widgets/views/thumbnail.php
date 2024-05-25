@@ -1,8 +1,11 @@
 <?php
 /**
+ * @var array  $settings
  * @var array  $item
  * @var string $field_prefix
  */
+
+defined( 'ABSPATH' ) || exit;
 
 if ( ! $settings[$field_prefix . 'image_hide'] ) { ?>
 	<div class="owl-thumb">

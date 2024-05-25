@@ -48,6 +48,9 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 #### Stable Builds
 
+*   2024-25-05 -- **1.2.1**
+    * Security fix
+
 *   2024-02-12 -- **1.2.0**
     * Added option to add link to the whole item
     * Fix bugs

@@ -4,7 +4,7 @@
  * Description: A highly customizable & responsive carousel plugin for Elementor page builder based on Owl Carousel
  * Plugin URI: https://github.com/thenahidul/responsive-owl-carousel-elementor
  *
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: TheNahidul
  * Author URI: https://www.linkedin.com/in/thenahidul/
  *
@@ -15,11 +15,11 @@
  * Domain Path: /languages
  *
  * Requires at least: 6.0
- * Tested up to: 6.4.3
+ * Tested up to: 6.5.3
  * Requires PHP version: 7.4
  *
- * Elementor tested up to: 3.19.2
- * Elementor Pro tested up to: 3.19.2
+ * Elementor tested up to: 3.21.7
+ * Elementor Pro tested up to: 3.21.3
  */
 
 defined( 'ABSPATH' ) || exit;

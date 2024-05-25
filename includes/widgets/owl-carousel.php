@@ -666,8 +666,27 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 		$settings     = $this->get_settings_for_display();
 		$field_prefix = self::FIELD_PREFIX;
 
-		$layout          = $this->get_owl_settings( 'layout' );
-		$layout_style    = $this->get_owl_settings( 'layout_' . $layout ) ?? 'one';
+		// Prevent path traversal attack
+		$layout        = sanitize_text_field( $this->get_owl_settings( 'layout' ) );
+		$valid_layouts = array_keys( get_carousel_layouts() );
+
+		if ( ! in_array( $layout, $valid_layouts, true ) ) {
+			$layout = 'basic';
+		}
+
+		$layout_style = sanitize_text_field( $this->get_owl_settings( 'layout_' . $layout ) ?? 'one' );
+		$valid_styles = array_keys( get_carousel_layout_styles( $layout ) );
+
+		if ( ! in_array( $layout_style, $valid_styles, true ) ) {
+			$layout_style = 'one';
+		}
+
+		$template = OWCE_PLUGIN_PATH . '/includes/widgets/views/' . sanitize_file_name( $layout ) . '/' . sanitize_file_name( $layout_style ) . '.php';
+
+		if ( ! file_exists( $template ) ) {
+			return;
+		}
+
 		$show_nav        = $this->get_owl_settings( 'show_nav' );
 		$show_nav_tablet = $this->get_owl_settings( 'show_nav_tablet' );
 		$show_nav_mobile = $this->get_owl_settings( 'show_nav_mobile' );
@@ -748,7 +767,7 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 
 		echo "<div class='js-owce-carousel-container owce-carousel-container " . esc_attr( $css_classes ) . "'>";
 		echo "<div " . $this->get_render_attribute_string( 'carousel-options' ) . ">";
-		require OWCE_PLUGIN_PATH . '/includes/widgets/views/' . $layout . '/' . $layout_style . '.php';
+		require $template;
 		echo "</div></div>";
 	}
 
