@@ -1,9 +1,13 @@
 <?php
 /**
+ * @var array  $settings
  * @var array  $item
  * @var string $field_prefix
  * @var string $social_icon_hover_animation_class
  */
+
+defined( 'ABSPATH' ) || exit;
+
 if ( ! empty( $settings) && ! $settings[ $field_prefix . 'social_icon_hide' ] ) :
 	?>
 	<div class="owl-social-icon">

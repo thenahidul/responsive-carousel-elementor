@@ -1,12 +1,14 @@
 === Responsive Owl Carousel for Elementor ===
 Contributors: thenahidul
-Tags: owl carousel, carousel, carousel slider, image carousel, testimonial slider, team slider, testimonial carousel, owl carousel elementor, elementor carousel,
+Donate link: https://www.buymeacoffee.com/thenahidul/
+Author URI: https://www.linkedin.com/in/thenahidul/
+Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
 Requires at least: 6.0
-Tested up to: 6.4.3
+Tested up to: 6.5.3
 Requires PHP: 7.4
-Elementor tested up to: 3.19.2
-Elementor Pro tested up to: 3.19.2
-Stable tag: 1.2.0
+Elementor tested up to: 3.21.7
+Elementor Pro tested up to: 3.21.3
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

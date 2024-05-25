@@ -1,7 +1,10 @@
 <?php
 /**
+ * @var array  $settings
  * @var string $item_hover_animation_class
  */
+
+defined( 'ABSPATH' ) || exit;
 
 if ( ! empty( $settings ) ) :
 	if ( $settings['items_list'] ) :

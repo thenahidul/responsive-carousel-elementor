@@ -61,7 +61,7 @@ function get_carousel_layout_styles( $layout = 'basic' ) {
 		],
 	];
 
-	return $styles[ $layout ];
+	return $styles[ $layout ] ?? array();
 }
 
 /**
