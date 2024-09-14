@@ -160,7 +160,19 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 	 *
 	 */
 	public function get_style_depends() {
-		return [ 'owce-carousel', 'animate', 'owce-custom', 'elementor-icons-fa-solid' ];
+		$show_nav        = $this->get_owl_settings( 'show_nav' );
+		$show_nav_tablet = $this->get_owl_settings( 'show_nav_tablet' );
+		$show_nav_mobile = $this->get_owl_settings( 'show_nav_mobile' );
+
+		$has_icon = $show_nav || $show_nav_tablet || $show_nav_mobile;
+
+		$styles = array( 'owce-carousel', 'animate', 'owce-custom', 'elementor-icons-fa-solid' );
+
+		if ( $has_icon ) {
+			$styles[] = 'elementor-icons';
+		}
+
+		return $styles;
 	}
 
 	/**
@@ -782,6 +794,6 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 	 *
 	 */
 	private function get_owl_settings( $key ) {
-		return $this->get_settings( self::FIELD_PREFIX . $key );
+		return $this->get_settings( self::FIELD_PREFIX . ( $key ?? '' ) );
 	}
 }

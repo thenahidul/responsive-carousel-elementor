@@ -48,6 +48,9 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 #### Stable Builds
 
+*   2024-15-09 -- **1.2.2**
+    * Navigation arrows not showing up
+
 *   2024-25-05 -- **1.2.1**
     * Security fix
 
