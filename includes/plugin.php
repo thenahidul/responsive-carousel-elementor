@@ -24,7 +24,7 @@ final class Plugin {
 	 * @since 1.0.0
 	 * @var string The addon version.
 	 */
-	const VERSION = '1.1.0';
+	const VERSION = '1.0.1';
 
 	/**
 	 * Minimum Elementor Version

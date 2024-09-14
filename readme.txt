@@ -3,12 +3,13 @@ Contributors: thenahidul
 Donate link: https://www.buymeacoffee.com/thenahidul/
 Author URI: https://www.linkedin.com/in/thenahidul/
 Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
-Requires at least: 6.0
-Tested up to: 6.5.3
+Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
+Requires at least: 6.3
+Tested up to: 6.6.2
 Requires PHP: 7.4
-Elementor tested up to: 3.21.7
-Elementor Pro tested up to: 3.21.3
-Stable tag: 1.2.1
+Elementor tested up to: 3.24.2
+Elementor Pro tested up to: 3.24.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,10 +79,16 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 * Add support to WordPress 6.1.1 and Elementor 3.11.1
 
 = 1.1.0 =
-*  Add support to WordPress 6.4.x and Elementor 3.17.x
+* Add support to WordPress 6.4.x and Elementor 3.17.x
 * Added new rtl mode to the carousel
 * Code enhancements
 
 = 1.2.0 =
-* dded option to add link to the whole item
+* Added option to add link to the whole item
 * Fix bugs
+
+= 1.2.1 =
+* Security fix
+
+= 1.2.2 =
+* Navigation arrows not showing up fix

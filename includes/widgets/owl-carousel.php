@@ -160,7 +160,7 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 	 *
 	 */
 	public function get_style_depends() {
-		return [ 'owce-carousel', 'animate', 'owce-custom', 'elementor-icons-fa-solid' ];
+		return array( 'owce-carousel', 'animate', 'owce-custom', 'elementor-icons-fa-solid', 'elementor-icons' );
 	}
 
 	/**
@@ -782,6 +782,6 @@ class Owl_Carousel extends \Elementor\Widget_Base {
 	 *
 	 */
 	private function get_owl_settings( $key ) {
-		return $this->get_settings( self::FIELD_PREFIX . $key );
+		return $this->get_settings( self::FIELD_PREFIX . ( $key ?? '' ) );
 	}
 }

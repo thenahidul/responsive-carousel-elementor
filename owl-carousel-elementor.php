@@ -4,7 +4,7 @@
  * Description: A highly customizable & responsive carousel plugin for Elementor page builder based on Owl Carousel
  * Plugin URI: https://github.com/thenahidul/responsive-owl-carousel-elementor
  *
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: TheNahidul
  * Author URI: https://www.linkedin.com/in/thenahidul/
  *
@@ -14,12 +14,14 @@
  * Text Domain: responsive-owl-carousel-elementor
  * Domain Path: /languages
  *
- * Requires at least: 6.0
- * Tested up to: 6.5.3
+ * Requires at least: 6.3
+ * Tested up to: 6.6.2
  * Requires PHP version: 7.4
  *
- * Elementor tested up to: 3.21.7
- * Elementor Pro tested up to: 3.21.3
+ * Elementor tested up to: 3.24.2
+ * Elementor Pro tested up to: 3.24.1
+ *
+ * Requires Plugins: elementor
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -29,11 +31,11 @@ use Owl_Carousel_Elementor\Plugin;
 /**
  * Define useful constants
  */
-define( "OWCE_VERSION", '1.1.0' );
-define( "OWCE_PLUGIN_FILE", __FILE__ );
-define( "OWCE_PLUGIN_PATH", __DIR__ );
-define( "OWCE_PLUGIN_URL", plugins_url( '', OWCE_PLUGIN_FILE ) );
-define( "OWCE_PLUGIN_ASSETS", OWCE_PLUGIN_URL . '/assets' );
+define( 'OWCE_VERSION', '1.2.2' );
+define( 'OWCE_PLUGIN_FILE', __FILE__ );
+define( 'OWCE_PLUGIN_PATH', __DIR__ );
+define( 'OWCE_PLUGIN_URL', plugins_url( '', OWCE_PLUGIN_FILE ) );
+define( 'OWCE_PLUGIN_ASSETS', OWCE_PLUGIN_URL . '/assets' );
 
 /**
  * Plugin function
