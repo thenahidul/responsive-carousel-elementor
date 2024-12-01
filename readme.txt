@@ -5,11 +5,11 @@ Author URI: https://www.linkedin.com/in/thenahidul/
 Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
 Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
 Requires at least: 6.3
-Tested up to: 6.6.2
+Tested up to: 6.7.1
 Requires PHP: 7.4
-Elementor tested up to: 3.24.2
-Elementor Pro tested up to: 3.24.1
-Stable tag: 1.2.2
+Elementor tested up to: 3.25.10
+Elementor Pro tested up to: 3.25.4
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,3 +92,6 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 = 1.2.2 =
 * Navigation arrows not showing up fix
+
+= 1.2.3 =
+* PHP warning fix when title or subtitle not filled out
