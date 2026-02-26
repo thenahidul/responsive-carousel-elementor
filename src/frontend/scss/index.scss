@@ -1,0 +1,159 @@
+/* GENERAL */
+.owce-carousel-container {
+	padding: 0 30px;
+}
+
+.owce-carousel-no-nav {
+	padding: 0;
+}
+
+.owce-carousel {
+	position: relative;
+	text-align: center;
+}
+
+.js-elementor-not-clickable {
+	pointer-events: none;
+}
+
+.owce-carousel .owl-stage-outer {
+	padding-top: 15px;
+}
+
+.owce-carousel .item {
+	padding: 5px;
+	position: relative;
+}
+
+.owce-carousel .item img {
+	width: 100%;
+	margin: 0 auto;
+}
+
+.owce-carousel .item,
+.owce-carousel .item img {
+	-webkit-border-radius: 5px;
+	border-radius: 5px;
+}
+
+.owce-carousel .owl-content {
+	font-style: italic;
+	line-height: 1.5;
+	margin: 20px 0 15px;
+}
+
+.owce-carousel .owl-title {
+	margin: 0 0 5px;
+	font-size: 1.2rem;
+}
+
+.owce-carousel h1.owl-title {
+	font-size: 1.45rem;
+}
+
+.owce-carousel h2.owl-title {
+	font-size: 1.35rem;
+}
+
+.owce-carousel .owl-subtitle {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.owce-carousel h4.owl-subtitle {
+	font-size: 1.15rem;
+}
+
+.owce-carousel h6.owl-subtitle {
+	font-size: 1rem;
+}
+
+.owce-carousel .owl-link {
+	text-decoration: none;
+}
+
+.owce-carousel .owl-rating-icon {
+	margin: 15px 0;
+	font-size: 14px;
+	color: #ffc107;
+
+	i {
+		font-size: inherit;
+		color: inherit;
+		margin: 0 2px;
+	}
+
+	svg {
+		width: 1em;
+		height: 1em;
+		fill: currentColor;
+		margin: 0 2px;
+	}
+}
+
+.owce-carousel .owl-nav .owl-prev,
+.owce-carousel .owl-nav .owl-next {
+	position: absolute;
+	top: 40%;
+	z-index: 1;
+}
+
+.owce-carousel .owl-nav .owl-prev {
+	float: left;
+	left: -35px;
+}
+
+.owce-carousel .owl-nav .owl-next {
+	float: right;
+	right: -35px;
+}
+
+.owce-carousel button:focus {
+	outline: none;
+}
+
+.owce-carousel .owl-nav button {
+	position: relative;
+	margin: 0 !important;
+}
+
+.owce-carousel .owl-prev:hover,
+.owce-carousel .owl-next:hover {
+	background: none !important;
+}
+
+.owce-carousel .owl-nav i {
+	font-size: 26px;
+	color: rgba(0, 0, 0, 0.65);
+	padding: 10px;
+	-webkit-border-radius: 2px;
+	border-radius: 2px;
+}
+
+.owce-carousel .owl-nav i:hover {
+	opacity: 0.8;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+}
+
+.owce-carousel .owl-dots {
+	margin-top: 20px;
+}
+
+.owce-carousel .owl-dots button,
+.owce-carousel .owl-dots button:not(:hover):not(:active):not(.has-text-color) {
+	background-color: transparent;
+}
+
+/*Responsive*/
+@media (max-width: 1023px) and (min-width: 768px) {
+	.owce-carousel-no-nav-tablet {
+		padding: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.owce-carousel-no-nav-mobile {
+		padding: 0;
+	}
+}

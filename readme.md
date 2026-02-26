@@ -1,4 +1,4 @@
-# Responsive Owl Carousel for Elementor
+# Responsive Carousel for Elementor
 
 A highly customizable, powerful & responsive carousel plugin for Elementor page builder that is based on the Owl Carousel jQuery plugin.
 
@@ -31,7 +31,7 @@ Installation is fairly straightforward. Install it from WordPress Plugin Reposit
 ### From within the dashboard (recommended)
 
 1. Navigate to _Dashboard – Plugins – Add New_;
-2. Search for _Responsive Owl Carousel for Elementor_;
+2. Search for _Responsive Carousel for Elementor_;
 3. Click _Install_, then _Activate_.
 
 ### Manual installation

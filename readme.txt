@@ -1,4 +1,4 @@
-=== Responsive Owl Carousel for Elementor ===
+=== Responsive Carousel for Elementor ===
 Contributors: thenahidul
 Donate link: https://www.buymeacoffee.com/thenahidul/
 Author URI: https://www.linkedin.com/in/thenahidul/
@@ -9,7 +9,7 @@ Tested up to: 6.7.1
 Requires PHP: 7.4
 Elementor tested up to: 3.25.10
 Elementor Pro tested up to: 3.25.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,7 @@ Installation is fairly straightforward. Install it from WordPress Plugin Reposit
 ### From within the dashboard (recommended)
 
 1. Navigate to _Dashboard – Plugins – Add New_;
-2. Search for _Responsive Owl Carousel for Elementor_;
+2. Search for _Responsive Carousel for Elementor_;
 3. Click _Install_, then _Activate_.
 
 ### Manual installation
