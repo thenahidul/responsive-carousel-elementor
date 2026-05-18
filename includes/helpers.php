@@ -196,12 +196,14 @@ if ( ! function_exists( 'rce_get_carousel_layout_styles' ) ) {
 			 */
 			$pro_style_stubs = apply_filters( 'rce_pro_layout_style_stubs', array(
 				'testimonial' => array(
-					'classic' => esc_html__( 'Classic — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'modern'  => esc_html__( 'Modern — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'bubble' => esc_html__( 'Bubble — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'split'  => esc_html__( 'Split — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'card'   => esc_html__( 'Card — Pro Only —', 'responsive-owl-carousel-elementor' ),
 				),
 				'team' => array(
-					'agency' => esc_html__( 'Agency — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'modern' => esc_html__( 'Modern — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'circle'     => esc_html__( 'Circle — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'horizontal' => esc_html__( 'Horizontal — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'card'       => esc_html__( 'Card — Pro Only —', 'responsive-owl-carousel-elementor' ),
 				),
 			), $layout );
 
