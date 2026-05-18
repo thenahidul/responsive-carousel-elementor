@@ -1,5 +1,9 @@
 ;( function ( $ ) {
 	$( window ).on( 'elementor:init', function () {
+		if ( typeof elementor === 'undefined' ) {
+			return;
+		}
+
 		elementor?.hooks.addAction(
 			'panel/open_editor/widget/owl-carousel-elementor',
 			function ( panel, model, view ) {

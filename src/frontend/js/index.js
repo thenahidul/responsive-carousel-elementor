@@ -1,15 +1,18 @@
 ;( function ( $ ) {
 	/**
-	 * @param $scope The Widget wrapper element as a jQuery element
-	 * @param $ The jQuery alias
+	 * Owl Carousel Handler
+	 *
+	 * @param {jQuery} $scope Widget wrapper element.
 	 */
-	const WidgetOwlCarouselHandler = function ($scope, $) {
-		const $carouselContainer = $scope.find( '.js-owce-carousel-container' );
-		const $carousel = $carouselContainer.find( '.js-owce-carousel' );
+	const WidgetOwlCarouselHandler = ( $scope ) => {
+		const $carouselContainer = $scope.find( '.js-rce-carousel-container' );
+		const $carousel          = $carouselContainer.find( '.js-rce-carousel' );
 
 		if ( ! $carousel.length ) {
 			return;
 		}
+
+		const options = $carousel.data( 'options' ) || {};
 
 		const {
 			rtl,
@@ -42,25 +45,25 @@
 			nav,
 			dots,
 			loop,
-		} = $carousel.data( 'options' ) || {};
+		} = options;
 
-		$carousel.owlCarousel({
-			rtl: rtl === 'yes',
-			margin: margin,
-			lazyLoad: lazyLoad,
-			autoHeight: auto_height,
-			autoplay: autoplay,
-			autoplayTimeout: autoplay_timeout
-				? autoplay_timeout
-				: 5000,
-			autoplayHoverPause: autoplay_hover_pause,
-			mouseDrag: mouse_drag,
-			touchDrag: touch_drag,
-			rewind: rewind,
-			smartSpeed: smart_speed,
+		const isYes = ( val ) => val === 'yes';
+
+		$carousel.owlCarousel( {
+			rtl: isYes( rtl ),
+			margin: margin ?? 0,
+			lazyLoad: !! lazyLoad,
+			autoHeight: !! auto_height,
+			autoplay: !! autoplay,
+			autoplayTimeout: autoplay_timeout ?? 5000,
+			autoplayHoverPause: !! autoplay_hover_pause,
+			mouseDrag: !! mouse_drag,
+			touchDrag: !! touch_drag,
+			rewind: !! rewind,
+			smartSpeed: smart_speed ?? 250,
 			slideTransition: 'ease',
-			animateIn: animate_in,
-			animateOut: animate_out,
+			animateIn: animate_in || false,
+			animateOut: animate_out || false,
 			navText: [
 				'<i class="eicon-chevron-left" aria-hidden="true"></i>',
 				'<i class="eicon-chevron-right" aria-hidden="true"></i>',
@@ -68,47 +71,45 @@
 			responsiveClass: true,
 			responsive: {
 				0: {
-					items: items_count_mobile || 1,
-					slideBy: items_slideby_mobile || items_slideby,
-					margin: owce_value_exists( margin_mobile, margin ),
-					nav: nav_mobile,
-					dots: dots_mobile === null || dots_mobile === 'yes', // elementor return null sometimes for default value - a bug might be
-					loop: loop_mobile,
+					items: items_count_mobile ?? 1,
+					slideBy: items_slideby_mobile ?? items_slideby,
+					margin: margin_mobile ?? margin ?? 0,
+					nav: !! nav_mobile,
+					dots: dots_mobile === null || isYes( dots_mobile ),
+					loop: !! loop_mobile,
 				},
 				768: {
-					items: items_count_tablet || 2,
-					slideBy: items_slideby_tablet || items_slideby,
-					margin: owce_value_exists( margin_tablet, margin ),
-					nav: nav_tablet,
-					dots: dots_tablet === null || dots_tablet === 'yes',
-					loop: loop_tablet
+					items: items_count_tablet ?? 2,
+					slideBy: items_slideby_tablet ?? items_slideby,
+					margin: margin_tablet ?? margin ?? 0,
+					nav: !! nav_tablet,
+					dots: dots_tablet === null || isYes( dots_tablet ),
+					loop: !! loop_tablet,
 				},
 				1024: {
-					items: items_count || 3,
+					items: items_count ?? 3,
 					slideBy: items_slideby,
-					margin: margin,
-					nav: nav,
-					dots: dots,
-					loop: loop
-				}
-			}
-		});
+					margin: margin ?? 0,
+					nav: !! nav,
+					dots: !! dots,
+					loop: !! loop,
+				},
+			},
+		} );
 
-		if ( $( '.js-elementor-not-clickable' ).length ) {
-			$( '.js-elementor-not-clickable' ).parent( '.owl-thumb' ).addClass( 'js-elementor-not-clickable' );
-		}
+		// Scope-safe clickable fix.
+		$scope
+			.find( '.js-elementor-not-clickable' )
+			.parent( '.owl-thumb' )
+			.addClass( 'js-elementor-not-clickable' );
 	};
 
-	// Make sure you run this code under Elementor.
-	$( window ).on( 'elementor/frontend/init', function () {
+	// Run under Elementor frontend.
+	$( window ).on( 'elementor/frontend/init', () => {
 		elementorFrontend.hooks.addAction(
 			'frontend/element_ready/owl-carousel-elementor.default',
 			WidgetOwlCarouselHandler
 		);
 	} );
 
-	// helpers
-	function owce_value_exists( val, defaultVal = '' ) {
-		return val !== undefined && val !== null ? val : defaultVal;
-	}
 } )( jQuery );

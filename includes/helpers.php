@@ -204,7 +204,19 @@ if ( ! function_exists( 'rce_get_social_icon_fields' ) ) {
 			$social_icons[ 'item_social_icon_' . $i ] = esc_html__( 'Icon', 'responsive-owl-carousel-elementor' );
 		}
 
-		return apply_filters( 'owce_social_icons', $social_icons );
+		// New filter.
+		$social_icons = apply_filters( 'rce_social_icons', $social_icons );
+
+		// Deprecated filter.
+		$social_icons = apply_filters_deprecated(
+			'owce_social_icons',
+			array( $social_icons ),
+			'1.2.4',
+			'rce_social_icons',
+			__( 'The "owce_social_icons" filter is deprecated. Use "rce_social_icons" instead.', 'responsive-owl-carousel-elementor' )
+		);
+
+		return $social_icons;
 	}
 }
 
@@ -387,7 +399,7 @@ if ( ! function_exists( 'rce_get_img_with_size' ) ) {
 	}
 }
 
-if ( ! function_exists( 'rce_key_value_exists' ) ) {
+if ( ! function_exists( 'rce_array_get' ) ) {
 	/**
 	 * Check if key exists and return it
 	 *
@@ -397,8 +409,12 @@ if ( ! function_exists( 'rce_key_value_exists' ) ) {
 	 *
 	 * @return mixed
 	 */
-	function rce_key_value_exists( $arr, $key, $default ) {
-		return ( ! empty( $arr[ $key ] ) && trim( $arr[ $key ] ) ) ? $arr[ $key ] : $default;
+	function rce_array_get( $array, $key, $default = null ) {
+		if ( ! is_array( $array ) || ! array_key_exists( $key, $array ) ) {
+			return $default;
+		}
+
+		return $array[ $key ];
 	}
 }
 
@@ -452,12 +468,10 @@ if ( ! function_exists( 'rce_get_field_prefix' ) ) {
 	 *
 	 * @return string
 	 */
-	function rce_get_field_prefix( $widget ) {
-		if ( $widget instanceof \Elementor\Repeater ) {
-			return '';
-		}
+	function rce_get_field_prefix( $widget = null ) {
+		$prefix = defined( 'RCE_FIELD_PREFIX' ) ? RCE_FIELD_PREFIX : 'carousel_';
 
-		return defined( 'RCE_FIELD_PREFIX' ) ? RCE_FIELD_PREFIX : 'carousel_';
+		return ( $widget instanceof \Elementor\Repeater ) ? '' : $prefix;
 	}
 }
 

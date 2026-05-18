@@ -2,7 +2,6 @@
 /**
  * @var array  $settings
  * @var string $item_hover_animation_class
- * @var string $field_prefix
  */
 
 defined( 'ABSPATH' ) || exit;

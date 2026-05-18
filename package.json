@@ -1,6 +1,6 @@
 {
 	"name": "responsive-owl-carousel-elementor",
-	"version": "1.0.0",
+	"version": "1.2.4",
 	"description": "A highly customizable, powerful & responsive carousel plugin for Elementor page builder that is based on the Owl Carousel jQuery plugin.",
 	"main": "index.js",
 	"scripts": {
@@ -9,14 +9,14 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/thenahidul/responsive-owl-carousel-elementor.git"
+		"url": "git+https://github.com/thenahidul/responsive-carousel-elementor.git"
 	},
 	"keywords": [],
 	"author": "",
 	"bugs": {
-		"url": "https://github.com/thenahidul/responsive-owl-carousel-elementor/issues"
+		"url": "https://github.com/thenahidul/responsive-carousel-elementor/issues"
 	},
-	"homepage": "https://github.com/thenahidul/responsive-owl-carousel-elementor#readme",
+	"homepage": "https://github.com/thenahidul/responsive-carousel-elementor#readme",
 	"devDependencies": {
 		"@wordpress/scripts": "^31.5.0",
 		"webpack-remove-empty-scripts": "^1.1.1"

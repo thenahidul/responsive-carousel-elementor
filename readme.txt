@@ -50,7 +50,7 @@ Installation is fairly straightforward. Install it from WordPress Plugin Reposit
 ### Manual installation
 
 1. Download the plugin as a `.zip` file;
-2. Unzip downloaded archive and upload `responsive-owl-carousel-elementor` folder under `/wp-content/plugins/` directory (resulted plugin path should be `/wp-content/plugins/responsive-owl-carousel-elementor`);
+2. Unzip downloaded archive and upload `responsive-owl-carousel-elementor` folder under `/wp-content/plugins/` directory (resulted plugin path should be `/wp-content/plugins/responsive-carousel-elementor`);
 3. Navigate to *Dashboard – Plugins* and activate the plugin.
 
 = Updating =
