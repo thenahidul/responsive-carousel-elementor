@@ -325,7 +325,7 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 				'description' => __( 'Add URl to the whole item.', 'responsive-owl-carousel-elementor' ),
 				'url_options' => array( 'url', 'is_external', 'nofollow' ),
 				'default'     => array(
-					'url'         => 'https://google.com',
+					'url'         => '#',
 					'is_external' => true,
 					'nofollow'    => true,
 				),
@@ -921,6 +921,34 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 		$template = apply_filters( 'rce_locate_template', $template_path, $layout, $layout_style, $settings, RCE_FIELD_PREFIX );
 
 		if ( ! file_exists( $template ) ) {
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
+				trigger_error( 'RCE: template not found: ' . esc_html( $template ), E_USER_WARNING );
+			}
+			return;
+		}
+
+		// Guard against path traversal injected via rce_locate_template filter.
+		$real_template = realpath( $template );
+		$allowed_roots = array_filter( array(
+			realpath( RCE_TEMPLATES ),
+			realpath( get_template_directory() . '/rce' ),
+			defined( 'RCE_TEMPLATES_PRO' ) ? realpath( RCE_TEMPLATES_PRO ) : null,
+		) );
+
+		$is_allowed = false;
+		foreach ( $allowed_roots as $root ) {
+			if ( $root && strpos( $real_template, $root ) === 0 ) {
+				$is_allowed = true;
+				break;
+			}
+		}
+
+		if ( ! $real_template || ! $is_allowed ) {
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
+				trigger_error( 'RCE: template path rejected (outside allowed roots): ' . esc_html( $template ), E_USER_WARNING );
+			}
 			return;
 		}
 

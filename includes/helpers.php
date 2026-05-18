@@ -23,7 +23,6 @@ if ( ! function_exists( 'rce_get_template_part' ) ) {
 	 * @return string|void
 	 */
 	function rce_get_template_part( $folder_path = '', $files = '', $args = array(), $return_output = false ) {
-		// var_dump($files);
 		if ( empty( $files ) ) {
 			return;
 		}
@@ -33,6 +32,10 @@ if ( ! function_exists( 'rce_get_template_part' ) ) {
 		$folder_path = ! empty( $folder_path )
 			? '/' . trim( $folder_path, '/' ) . '/'
 			: '/';
+
+		if ( rce_is_pro_active() && ! defined( 'RCE_TEMPLATES_PRO' ) ) {
+			_doing_it_wrong( __FUNCTION__, 'Pro plugin must define RCE_TEMPLATES_PRO.', '1.2.4' );
+		}
 
 		$output = '';
 
@@ -127,7 +130,18 @@ if ( ! function_exists( 'rce_get_carousel_layouts' ) ) {
 
 		// Always pro layout exists
 		if ( ! rce_is_pro_active() ) {
-			$layouts['dynamic'] = esc_html__( 'Dynamic — Pro Only —', 'responsive-owl-carousel-elementor' );
+			/**
+			 * Filter pro-only layout stubs shown in free plugin.
+			 * Pro plugin can hook this to return [] to suppress stubs,
+			 * or free can be extended without touching pro.
+			 *
+			 * @since 1.2.4
+			 */
+			$pro_stubs = apply_filters( 'rce_pro_layout_stubs', array(
+				'dynamic' => esc_html__( 'Dynamic — Pro Only —', 'responsive-owl-carousel-elementor' ),
+			) );
+
+			$layouts = array_merge( $layouts, $pro_stubs );
 		}
 
 		return $layouts;
@@ -169,22 +183,31 @@ if ( ! function_exists( 'rce_get_carousel_layout_styles' ) ) {
 		 */
 		$styles = apply_filters( 'rce_carousel_layout_styles', $styles, $layout );
 
-		// Ensure Pro-only testimonial styles exist in Free.
+		// Merge pro-only style stubs into free so the upgrade path is visible.
 		if ( ! rce_is_pro_active() ) {
-			$styles['testimonial'] = array_merge(
-				$styles['testimonial'] ?? array(),
-				array(
+			/**
+			 * Filter pro-only style stubs shown in free plugin, keyed by layout.
+			 * Pro plugin can hook this to suppress or extend stubs without a free release.
+			 *
+			 * @since 1.2.4
+			 *
+			 * @param array  $stubs  Default stubs array, keyed by layout slug.
+			 * @param string $layout Current layout being queried.
+			 */
+			$pro_style_stubs = apply_filters( 'rce_pro_layout_style_stubs', array(
+				'testimonial' => array(
 					'classic' => esc_html__( 'Classic — Pro Only —', 'responsive-owl-carousel-elementor' ),
 					'modern'  => esc_html__( 'Modern — Pro Only —', 'responsive-owl-carousel-elementor' ),
-				)
-			);
-			$styles['team'] = array_merge(
-				$styles['team'] ?? array(),
-				array(
+				),
+				'team' => array(
 					'agency' => esc_html__( 'Agency — Pro Only —', 'responsive-owl-carousel-elementor' ),
 					'modern' => esc_html__( 'Modern — Pro Only —', 'responsive-owl-carousel-elementor' ),
-				)
-			);
+				),
+			), $layout );
+
+			foreach ( $pro_style_stubs as $layout_key => $stub_styles ) {
+				$styles[ $layout_key ] = array_merge( $styles[ $layout_key ] ?? array(), $stub_styles );
+			}
 		}
 
 		return isset( $styles[ $layout ] ) && is_array( $styles[ $layout ] ) ? $styles[ $layout ] : array();
@@ -583,12 +606,22 @@ if ( ! function_exists( 'rce_inline_style' ) ) {
 
 if ( ! function_exists( 'rce_is_pro_active' ) ) {
 	/**
-	 * Check if Pro addon plugin active
+	 * Check if Pro addon plugin is active, optionally requiring a minimum free plugin version.
+	 *
+	 * @param string $min_free_version Optional minimum free plugin version required.
 	 *
 	 * @return bool
 	 */
-	function rce_is_pro_active(): bool {
-		return defined( 'RCE_VERSION_PRO' );
+	function rce_is_pro_active( string $min_free_version = '' ): bool {
+		if ( ! defined( 'RCE_VERSION_PRO' ) ) {
+			return false;
+		}
+
+		if ( $min_free_version ) {
+			return version_compare( RCE_VERSION, $min_free_version, '>=' );
+		}
+
+		return true;
 	}
 }
 

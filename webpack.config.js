@@ -12,7 +12,7 @@ const vendorDir  = path.join( srcDir, 'vendor' );
 const adminImagesDir    = path.join( adminDir, 'images' );
 const frontendImagesDir = path.join( frontendDir, 'images' );
 
-const publicPath = '/wp-content/plugins/responsive-carousel-elementor/build/';
+const publicPath = '/wp-content/plugins/responsive-owl-carousel-elementor/build/';
 
 module.exports = {
 	...defaultConfig,
@@ -20,7 +20,6 @@ module.exports = {
 		...defaultConfig.entry(),
 
 		// Admin JS
-		'admin/js/index': path.resolve( adminDir, 'js/index.js' ),
 		'admin/js/editor': path.resolve( adminDir, 'js/editor' ),
 
 		// Admin CSS
