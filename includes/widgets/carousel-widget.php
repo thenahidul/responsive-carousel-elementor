@@ -191,8 +191,6 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 	 * @access protected
 	 */
 	protected function register_controls(): void {
-		$field_prefix = self::FIELD_PREFIX;
-
 		$this->start_controls_section(
 			RCE_FIELD_PREFIX . 'content',
 			array(
@@ -810,7 +808,7 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 				'hide_default' => 'yes',
 				'default'      => array(
 					'library' => 'solid',
-					'value'   => 'fa fa-quote-left' ,
+					'value'   => 'fas fa-quote-left',
 				),
 				'condition'    => array(
 					RCE_FIELD_PREFIX . 'layout' => array( 'testimonial' ),

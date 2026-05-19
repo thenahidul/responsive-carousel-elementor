@@ -1225,8 +1225,8 @@ function rce_url_control( $widget, $field, $label, $options = array() ) {
 function rce_icons_control( $widget, $field, $label, $options = array(), $selector = '' ) {
 	$defaults = array(
 		'default'   => array(
-			'library' => 'solid',
-			'value'   => 'fas fa-star',
+			'library' => 'eicons',
+			'value'   => 'eicon-star',
 		),
 		'classes'   => '',
 		'condition' => array(),

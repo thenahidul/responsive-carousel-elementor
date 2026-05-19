@@ -12,7 +12,7 @@ if ( $is_hidden ) {
 	return;
 }
 
-$icon         = $settings[ RCE_FIELD_PREFIX . 'rating_icon' ] ?? array( 'library' => 'solid', 'value' => 'fas fa-star' );
+$icon         = $settings[ RCE_FIELD_PREFIX . 'rating_icon' ] ?? array( 'library' => 'eicons', 'value' => 'eicon-star' );
 $rating_count = $item['item_rating']['size'] ?? 5;
 ?>
 <div class="owl-rating-icon">

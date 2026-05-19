@@ -12,7 +12,7 @@ if ( $is_hidden ) {
 	return;
 }
 
-$icon = $settings[ RCE_FIELD_PREFIX . 'quote_icon' ] ?? array( 'library' => 'solid', 'value' => 'fa fa-quote-left' );
+$icon = $settings[ RCE_FIELD_PREFIX . 'quote_icon' ] ?? array( 'library' => 'solid', 'value' => 'fas fa-quote-left' );
 ?>
 <div class="owl-quote-icon">
     <?php echo rce_get_rendered_icons( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
