@@ -36,6 +36,9 @@
 | `rce_is_woocommerce_active()` | Dead code | Defined in helpers.php, never called; future WooCommerce layout prep |
 | `image` layout styles | None | No style selector shown; `rce_get_carousel_layout_styles('image')` returns `[]`; silently falls back to `one` |
 | `pro.js` setTimeout workaround | Commented out | Had a timing fix for async option rendering; marked `// Todo: improve` |
+| `rce_icons_control()` default | Changed | Default icon changed from FA5 `fas fa-star` to `eicons/eicon-star` — no FA enqueue dependency |
+| Quote icon default | Changed | Was FA4 `fa fa-quote-left`; now FA5 `solid/fas fa-quote-left` (both in `carousel-widget.php` control + `templates/quote.php` fallback) |
+| Image placeholder on frontend | Fixed | `rce_get_img_with_size()` now renders plain `<img>` when no attachment ID but URL present (covers Elementor placeholder + external URLs) |
 
 ---
 
@@ -131,8 +134,12 @@ Free layouts registered in `rce_get_carousel_layouts()`:
 
 Pro-only placeholders shown in free (disabled in UI):
 - Layout: `dynamic`
-- Testimonial styles: `classic`, `modern`
-- Team styles: `agency`, `modern`
+- Testimonial styles: `bubble`, `split`, `card`
+- Team styles: `circle`, `horizontal`, `card`
+
+Pro stub labels use plain dashes: `Bubble - Pro Only -` (not em dashes).  
+Stubs auto-hide when pro is active (`rce_is_pro_active()` returns true → merged array excludes stubs).  
+In dev, `RCE_VERSION_PRO = time()` → pro always active → stubs never visible in dev env.
 
 ---
 

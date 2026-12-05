@@ -240,6 +240,34 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 			)
 		);
 
+		rce_select_control(
+			$this,
+			'layout_basic',
+			__( 'Style', 'responsive-owl-carousel-elementor' ),
+			array(
+				'options'   => rce_get_carousel_layout_styles( 'basic' ),
+				'default'   => 'one',
+				'classes'   => 'js_may_contain_disabled_options',
+				'condition' => array(
+					RCE_FIELD_PREFIX . 'layout' => array( 'basic' ),
+				),
+			)
+		);
+
+		rce_select_control(
+			$this,
+			'layout_image',
+			__( 'Style', 'responsive-owl-carousel-elementor' ),
+			array(
+				'options'   => rce_get_carousel_layout_styles( 'image' ),
+				'default'   => 'one',
+				'classes'   => 'js_may_contain_disabled_options',
+				'condition' => array(
+					RCE_FIELD_PREFIX . 'layout' => array( 'image' ),
+				),
+			)
+		);
+
 		do_action( 'rce_after_layout_controls', $this, RCE_FIELD_PREFIX );
 
 		$this->start_controls_tabs( RCE_FIELD_PREFIX . 'items_tabs' );

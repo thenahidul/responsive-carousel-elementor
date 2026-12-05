@@ -138,7 +138,7 @@ if ( ! function_exists( 'rce_get_carousel_layouts' ) ) {
 			 * @since 1.2.4
 			 */
 			$pro_stubs = apply_filters( 'rce_pro_layout_stubs', array(
-				'dynamic' => esc_html__( 'Dynamic — Pro Only —', 'responsive-owl-carousel-elementor' ),
+				'dynamic' => esc_html__( 'Dynamic - Pro Only -', 'responsive-owl-carousel-elementor' ),
 			) );
 
 			$layouts = array_merge( $layouts, $pro_stubs );
@@ -160,6 +160,9 @@ if ( ! function_exists( 'rce_get_carousel_layout_styles' ) ) {
 		$styles = array(
 			'basic'       => array(
 				'one' => esc_html__( 'One', 'responsive-owl-carousel-elementor' ),
+			),
+			'image'       => array(
+				'one' => esc_html__( 'Default', 'responsive-owl-carousel-elementor' ),
 			),
 			'testimonial' => array(
 				'one'   => esc_html__( 'One', 'responsive-owl-carousel-elementor' ),
@@ -195,15 +198,21 @@ if ( ! function_exists( 'rce_get_carousel_layout_styles' ) ) {
 			 * @param string $layout Current layout being queried.
 			 */
 			$pro_style_stubs = apply_filters( 'rce_pro_layout_style_stubs', array(
+				'basic' => array(
+					'wave' => esc_html__( 'Wave - Pro Only -', 'responsive-owl-carousel-elementor' ),
+				),
+				'image' => array(
+					'wave' => esc_html__( 'Wave - Pro Only -', 'responsive-owl-carousel-elementor' ),
+				),
 				'testimonial' => array(
-					'bubble' => esc_html__( 'Bubble — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'split'  => esc_html__( 'Split — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'card'   => esc_html__( 'Card — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'bubble' => esc_html__( 'Bubble - Pro Only -', 'responsive-owl-carousel-elementor' ),
+					'split'  => esc_html__( 'Split - Pro Only -', 'responsive-owl-carousel-elementor' ),
+					'card'   => esc_html__( 'Card - Pro Only -', 'responsive-owl-carousel-elementor' ),
 				),
 				'team' => array(
-					'circle'     => esc_html__( 'Circle — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'horizontal' => esc_html__( 'Horizontal — Pro Only —', 'responsive-owl-carousel-elementor' ),
-					'card'       => esc_html__( 'Card — Pro Only —', 'responsive-owl-carousel-elementor' ),
+					'circle'     => esc_html__( 'Circle - Pro Only -', 'responsive-owl-carousel-elementor' ),
+					'horizontal' => esc_html__( 'Horizontal - Pro Only -', 'responsive-owl-carousel-elementor' ),
+					'card'       => esc_html__( 'Card - Pro Only -', 'responsive-owl-carousel-elementor' ),
 				),
 			), $layout );
 
@@ -355,6 +364,9 @@ if ( ! function_exists( 'rce_get_img_with_size' ) ) {
 		$image = $settings[ $img_key ] ?? array();
 
 		if ( empty( $image['id'] ) ) {
+			if ( ! empty( $image['url'] ) ) {
+				return '<img src="' . esc_url( $image['url'] ) . '" alt="">';
+			}
 			return '';
 		}
 
