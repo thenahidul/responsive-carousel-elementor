@@ -30,10 +30,16 @@ module.exports = {
 
 		// Frontend CSS
 		'frontend/css/index': path.resolve( frontendDir, 'scss/index.scss' ),
-		'frontend/css/basic': path.resolve( frontendDir, 'scss/parts/basic.scss' ),
-		'frontend/css/image': path.resolve( frontendDir, 'scss/parts/image.scss' ),
-		'frontend/css/team': path.resolve( frontendDir, 'scss/parts/team.scss' ),
-		'frontend/css/testimonial': path.resolve( frontendDir, 'scss/parts/testimonial.scss' ),
+
+		'frontend/css/basic/index': path.resolve( frontendDir, 'scss/parts/basic/index.scss' ),
+		'frontend/css/image/index': path.resolve( frontendDir, 'scss/parts/image/index.scss' ),
+		'frontend/css/team/index': path.resolve( frontendDir, 'scss/parts/team/index.scss' ),
+		'frontend/css/team/one': path.resolve( frontendDir, 'scss/parts/team/one.scss' ),
+		'frontend/css/team/two': path.resolve( frontendDir, 'scss/parts/team/two.scss' ),
+		'frontend/css/testimonial/index': path.resolve( frontendDir, 'scss/parts/testimonial/index.scss' ),
+		'frontend/css/testimonial/two': path.resolve( frontendDir, 'scss/parts/testimonial/two.scss' ),
+		'frontend/css/testimonial/three': path.resolve( frontendDir, 'scss/parts/testimonial/three.scss' ),
+		'frontend/css/testimonial/four': path.resolve( frontendDir, 'scss/parts/testimonial/four.scss' ),
 	},
 	output: {
 		...defaultConfig.output,

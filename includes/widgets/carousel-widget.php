@@ -928,10 +928,8 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 		}
 
 		// Validate layout style.
-		$layout_style  = sanitize_key(
-			$this->get_carousel_settings( 'layout_' . $layout ) ?? 'one'
-		);
-		$valid_styles  = array_keys( rce_get_carousel_layout_styles( $layout ) );
+		$layout_style = sanitize_key( $this->get_carousel_settings( 'layout_' . $layout ) ?? 'one' );
+		$valid_styles = array_keys( rce_get_carousel_layout_styles( $layout ) );
 
 		if ( ! in_array( $layout_style, $valid_styles, true ) ) {
 			$layout_style = 'one';
@@ -1077,8 +1075,9 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 			$wrapper_classes[] = 'rce-carousel-no-nav-mobile';
 		}
 
-		// Inline styles. Todo
-		rce_inline_style( $layout );
+		// Inline styles.
+		rce_inline_style( $layout . '/' . 'index' );
+		rce_inline_style( $layout . '/' . $layout_style );
 
 		echo '<div class="' . esc_attr( implode( ' ', $wrapper_classes ) ) . '">';
 		echo '<div ' . wp_kses_data( $this->get_render_attribute_string( 'carousel-options' ) ) . '>';

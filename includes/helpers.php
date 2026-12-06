@@ -162,7 +162,7 @@ if ( ! function_exists( 'rce_get_carousel_layout_styles' ) ) {
 				'one' => esc_html__( 'One', 'responsive-owl-carousel-elementor' ),
 			),
 			'image'       => array(
-				'one' => esc_html__( 'Default', 'responsive-owl-carousel-elementor' ),
+				'one' => esc_html__( 'One', 'responsive-owl-carousel-elementor' ),
 			),
 			'testimonial' => array(
 				'one'   => esc_html__( 'One', 'responsive-owl-carousel-elementor' ),

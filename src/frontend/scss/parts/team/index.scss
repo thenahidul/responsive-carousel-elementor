@@ -1,0 +1,38 @@
+.rce-carousel-team {
+	.item {
+		overflow: hidden;
+		position: relative;
+		padding-bottom: 15px;
+	}
+
+	.owl-social-icon {
+		gap: 5px;
+		margin-top: 15px;
+
+		&,
+		a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		a {
+			border-radius: 5px;
+			font-size: 30px;
+			color: #7a7a7a;
+			line-height: 1;
+		}
+
+		i {
+			font-size: inherit;
+			color: inherit;
+			line-height: inherit;
+		}
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+}
