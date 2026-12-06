@@ -296,8 +296,8 @@ if ( ! function_exists( 'rce_get_social_icons' ) ) {
 			$attr_string = $widget->get_render_attribute_string( $attr_key );
 
 			echo sprintf(
-				'<a%1$s>%2$s</a>',
-				' ' . esc_attr( $attr_string ?? '' ),
+				'<a %1$s>%2$s</a>',
+				wp_kses_data( $attr_string ?? '' ),
 				rce_kses_allowed_html( rce_get_rendered_icons( $icon ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML is sanitized using rce_kses_allowed_html().
 			);
 		}
