@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Existing global variable names are retained for backward compatibility.
 /**
  * @var array  $settings
  * @var array  $item
@@ -16,5 +16,5 @@ if ( $is_hidden ) {
 $options = array( 'class' => $social_icon_hover_animation_class ?? '' );
 ?>
 <div class="owl-social-icon">
-    <?php echo rce_get_social_icons( $this, $item, $options ); ?>
+    <?php echo rce_get_social_icons( $this, $item, $options ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML is sanitized inside rce_get_social_icons(). ?>
 </div>

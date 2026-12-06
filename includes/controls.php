@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Existing function prefix is intentionally retained.
 
 defined( 'ABSPATH' ) || exit;
 
@@ -435,7 +435,7 @@ function rce_background_control( $widget, $field, $options = array() ) {
 
 	$args = array(
 		'name'          => $field_prefix . $field,
-		'exclude'       => $background_exclude,
+		'exclude'       => $background_exclude, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor uses this argument to exclude background control types, not database query results.
 		'types'         => $background_type,
 		'selector'      => $selector,
 		'condition'     => $condition,
@@ -673,7 +673,6 @@ function rce_switcher_control( $widget, $field, $label, $options = array() ) {
 
 
 	if ( $responsive ) {
-
 		if ( ! empty( $tablet_default ) ) {
 			$args['tablet_default'] = $tablet_default;
 		}

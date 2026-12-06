@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing function prefix is intentionally retained.
 
 defined( 'ABSPATH' ) || exit;
 
@@ -297,8 +297,8 @@ if ( ! function_exists( 'rce_get_social_icons' ) ) {
 
 			echo sprintf(
 				'<a%1$s>%2$s</a>',
-				$attr_string ? ' ' . $attr_string : '',
-				rce_get_rendered_icons( $icon )
+				' ' . esc_attr( $attr_string ?? '' ),
+				rce_kses_allowed_html( rce_get_rendered_icons( $icon ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML is sanitized using rce_kses_allowed_html().
 			);
 		}
 
@@ -647,5 +647,45 @@ if ( ! function_exists( 'rce_is_woocommerce_active' ) ) {
 	 */
 	function rce_is_woocommerce_active(): bool {
 		return in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true );
+	}
+}
+
+if ( ! function_exists( 'rce_kses_allowed_html' ) ) {
+	/**
+	 * Sanitize HTML content using allowed HTML tags and attributes.
+	 *
+	 * @param string $content HTML content to sanitize.
+	 * @return string Sanitized HTML content.
+	 */
+	function rce_kses_allowed_html( $content ) {
+		return wp_kses(
+			$content,
+			array(
+				'svg' => array(
+					'aria-hidden' => true,
+					'class'       => true,
+					'viewbox'     => true,
+					'xmlns'       => true,
+					'width'       => true,
+					'height'      => true,
+					'fill'        => true,
+					'role'        => true,
+				),
+				'path' => array(
+					'd'         => true,
+					'fill'      => true,
+					'fill-rule' => true,
+					'clip-rule' => true,
+				),
+				'i'    => array(
+					'class'       => true,
+					'aria-hidden' => true,
+				),
+				'span' => array(
+					'class'       => true,
+					'aria-hidden' => true,
+				),
+			)
+		);
 	}
 }

@@ -15,11 +15,10 @@
  * Domain Path: /languages
  *
  * Requires at least: 6.5
- * Tested up to: 6.9.1
  * Requires PHP version: 7.4
  *
- * Elementor tested up to: 3.25.10
- * Elementor Pro tested up to: 3.25.4
+ * Elementor tested up to: 4.4.2
+ * Elementor Pro tested up to: 4.4.2
  *
  * Requires Plugins: elementor
  */

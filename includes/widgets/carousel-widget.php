@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing function prefix is intentionally retained.
 
 namespace CarouselElementor\Widgets;
 
@@ -416,7 +416,7 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 			Group_Control_Image_Size::get_type(),
 			array(
 				'name'    => RCE_FIELD_PREFIX . 'thumbnail',
-				'exclude' => array( 'custom' ),
+				'exclude' => array( 'custom' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor uses this argument to exclude image size options, not database query results.
 				'default' => 'owl_elementor_thumbnail',
 			)
 		);
@@ -1081,7 +1081,7 @@ class Carousel_Widget extends \Elementor\Widget_Base {
 		rce_inline_style( $layout );
 
 		echo '<div class="' . esc_attr( implode( ' ', $wrapper_classes ) ) . '">';
-		echo '<div ' . $this->get_render_attribute_string( 'carousel-options' ) . '>';
+		echo '<div ' . wp_kses_data( $this->get_render_attribute_string( 'carousel-options' ) ) . '>';
 		require $template;
 		echo '</div></div>';
 	}

@@ -59,7 +59,6 @@ final class Widget {
 	public function __construct() {
 		if ( $this->is_compatible() ) {
 			add_action( 'elementor/init', array( $this, 'init' ) );
-			add_action( 'init', array( $this, 'i18n' ) );
 			add_action( 'after_setup_theme', array( $this, 'rce_image_sizes' ) );
 		}
 	}
@@ -135,6 +134,7 @@ final class Widget {
 	 * @access public
 	 */
 	public function admin_notice_missing_main_plugin() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only unsetting the activation query parameter.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
@@ -146,7 +146,7 @@ final class Widget {
 			'<strong>' . esc_html__( 'Elementor', 'responsive-owl-carousel-elementor' ) . '</strong>'
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', wp_kses_post( $message ) );
 	}
 
 	/**
@@ -159,6 +159,7 @@ final class Widget {
 	 * @access public
 	 */
 	public function admin_notice_minimum_elementor_version() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only unsetting the activation query parameter.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
@@ -171,7 +172,7 @@ final class Widget {
 			self::MINIMUM_ELEMENTOR_VERSION
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', wp_kses_post( $message ) );
 	}
 
 	/**
@@ -183,6 +184,7 @@ final class Widget {
 	 * @access public
 	 */
 	public function admin_notice_minimum_php_version() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only unsetting the activation query parameter.
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
@@ -195,19 +197,7 @@ final class Widget {
 			self::MINIMUM_PHP_VERSION
 		);
 
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
-	}
-
-	/**
-	 * Load Text domain
-	 *
-	 * Load plugin localization files
-	 *
-	 * @since  1.0.0
-	 * @access public
-	 */
-	public function i18n() {
-		load_plugin_textdomain( 'responsive-owl-carousel-elementor' );
+		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', wp_kses_post( $message ) );
 	}
 
 	/**
