@@ -95,3 +95,12 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 = 1.2.3 =
 * PHP warning fix when title or subtitle not filled out
+
+= 1.2.4 =
+* Improved overall plugin code structure and refactored existing functions.
+* Fixed security vulnerabilities, including stored cross-site scripting (XSS).
+* Improved input sanitization and output escaping.
+* Optimized CSS and JavaScript asset loading.
+* Modernized JavaScript code using ES6 features.
+* Improved compatibility, performance, and code quality.
+* Addressed WordPress coding standards and Plugin Check issues.

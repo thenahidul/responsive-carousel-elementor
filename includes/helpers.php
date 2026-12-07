@@ -332,10 +332,12 @@ if ( ! function_exists( 'rce_get_text_with_tag' ) ) {
 		$html_attrs = '';
 
 		foreach ( $attrs as $key => $value ) {
+			$value = 'href' === $key ? esc_url( $value ) : esc_attr( $value );
+
 			$html_attrs .= sprintf(
 				' %1$s="%2$s"',
 				esc_attr( $key ),
-				esc_attr( $value )
+				$value
 			);
 		}
 
