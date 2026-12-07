@@ -1,15 +1,15 @@
-=== Responsive Owl Carousel for Elementor ===
+=== Responsive Carousel for Elementor ===
 Contributors: thenahidul
 Donate link: https://www.buymeacoffee.com/thenahidul/
 Author URI: https://www.linkedin.com/in/thenahidul/
 Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
 Tags: owl carousel, elementor carousel, carousel wordpress, owl elementor, testimonial slider
-Requires at least: 6.3
-Tested up to: 6.7.1
+Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 7.4
-Elementor tested up to: 3.25.10
-Elementor Pro tested up to: 3.25.4
-Stable tag: 1.2.3
+Elementor tested up to: 4.4.2
+Elementor Pro tested up to: 4.4.2
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,13 +44,13 @@ Installation is fairly straightforward. Install it from WordPress Plugin Reposit
 ### From within the dashboard (recommended)
 
 1. Navigate to _Dashboard – Plugins – Add New_;
-2. Search for _Responsive Owl Carousel for Elementor_;
+2. Search for _Responsive Carousel for Elementor_;
 3. Click _Install_, then _Activate_.
 
 ### Manual installation
 
 1. Download the plugin as a `.zip` file;
-2. Unzip downloaded archive and upload `responsive-owl-carousel-elementor` folder under `/wp-content/plugins/` directory (resulted plugin path should be `/wp-content/plugins/responsive-owl-carousel-elementor`);
+2. Unzip downloaded archive and upload `responsive-owl-carousel-elementor` folder under `/wp-content/plugins/` directory (resulted plugin path should be `/wp-content/plugins/responsive-carousel-elementor`);
 3. Navigate to *Dashboard – Plugins* and activate the plugin.
 
 = Updating =
@@ -95,3 +95,12 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 = 1.2.3 =
 * PHP warning fix when title or subtitle not filled out
+
+= 1.2.4 =
+* Improved overall plugin code structure and refactored existing functions.
+* Fixed security vulnerabilities, including stored cross-site scripting (XSS).
+* Improved input sanitization and output escaping.
+* Optimized CSS and JavaScript asset loading.
+* Modernized JavaScript code using ES6 features.
+* Improved compatibility, performance, and code quality.
+* Addressed WordPress coding standards and Plugin Check issues.

@@ -1,0 +1,22 @@
+.rce-carousel-testimonial-three {
+	.owl-stage-outer {
+		padding-bottom: 115px;
+	}
+
+	.owl-testimonial-footer {
+		margin-bottom: -130px;
+	}
+
+	.owl-content {
+		margin-bottom: 30px;
+	}
+
+	.owl-title {
+		margin-top: 10px;
+	}
+
+	&.rce-carousel .owl-nav .owl-prev,
+	&.rce-carousel .owl-nav .owl-next {
+		top: 25.5%;
+	}
+}

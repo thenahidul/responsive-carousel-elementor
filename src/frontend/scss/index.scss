@@ -1,0 +1,159 @@
+.rce-carousel {
+	position: relative;
+	text-align: center;
+
+	&-container {
+		padding: 0 30px;
+	}
+
+	&-equal-height {
+		.owl-stage {
+			display: flex;
+
+			.item {
+				height: 100%;
+			}
+		}
+	}
+
+	&-no-nav {
+		padding: 0;
+
+		&-tablet {
+			@media (min-width: 769px) and (max-width: 1024px) {
+				padding: 0;
+			}
+		}
+
+		&-mobile {
+			@media (max-width: 768px) {
+				padding: 0;
+			}
+		}
+
+	}
+
+	.owl-stage-outer {
+		padding-top: 15px;
+	}
+
+	.item {
+		//padding: 5px;
+		position: relative;
+		border-radius: 5px;
+
+		img {
+			width: 100%;
+			margin: 0 auto;
+			border-radius: 5px;
+		}
+	}
+
+	.owl-content {
+		font-style: italic;
+		line-height: 1.5;
+		margin: 20px 0 15px;
+	}
+
+	.owl-title {
+		margin: 0 0 5px;
+		font-size: 1.2rem;
+	}
+
+	h1.owl-title { font-size: 1.45rem; }
+	h2.owl-title { font-size: 1.35rem; }
+
+	.owl-subtitle {
+		margin: 0;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	h4.owl-subtitle { font-size: 1.15rem; }
+	h6.owl-subtitle { font-size: 1rem; }
+
+	.owl-link {
+		text-decoration: none;
+	}
+
+	.owl-thumb {
+		.js-elementor-not-clickable {
+			pointer-events: none;
+		}
+	}
+
+	.owl-rating-icon {
+		margin: 15px 0;
+		font-size: 14px;
+		color: #ffc107;
+
+		i {
+			font-size: inherit;
+			color: inherit;
+			margin: 0 2px;
+		}
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+			margin: 0 2px;
+		}
+	}
+
+	.owl-nav {
+		.owl-prev,
+		.owl-next {
+			position: absolute;
+			top: 40%;
+			z-index: 1;
+		}
+
+		.owl-prev {
+			float: left;
+			left: -35px;
+		}
+
+		.owl-next {
+			float: right;
+			right: -35px;
+		}
+
+		button {
+			position: relative;
+			margin: 0 !important;
+		}
+
+		i {
+			font-size: 26px;
+			color: rgba(0, 0, 0, 0.65);
+			padding: 10px;
+			-webkit-border-radius: 2px;
+			border-radius: 2px;
+
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+	}
+
+	.owl-prev,
+	.owl-next {
+		&:hover {
+			background: none !important;
+		}
+	}
+
+	button:focus {
+		outline: none;
+	}
+
+	.owl-dots {
+		margin-top: 20px;
+
+		button,
+		button:not(:hover):not(:active):not(.has-text-color) {
+			background-color: transparent;
+		}
+	}
+}

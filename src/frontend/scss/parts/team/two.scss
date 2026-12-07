@@ -1,0 +1,48 @@
+.rce-carousel-team-two {
+	.item {
+		padding-bottom: 0;
+
+		&:hover {
+			.owl-team-footer,
+			.owl-overlay:after {
+				visibility: visible;
+				opacity: 1;
+			}
+
+			.owl-overlay:after {
+				inset: 0;
+			}
+		}
+	}
+
+	.owl-team-footer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		z-index: 1;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.owl-overlay:after,
+	.owl-team-footer {
+		position: absolute;
+		visibility: hidden;
+		opacity: 0;
+		-webkit-transition: all 0.19s;
+		transition: all 0.19s;
+	}
+
+	.owl-overlay:after {
+		content: '';
+		background: rgba(0, 0, 0, 0.8);
+		inset: 45%;
+	}
+
+	.owl-thumb {
+		margin-bottom: 0;
+		position: relative;
+	}
+}
